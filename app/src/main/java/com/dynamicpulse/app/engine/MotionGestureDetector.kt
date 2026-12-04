@@ -41,7 +41,7 @@ class MotionGestureDetector {
             sawDipBetweenPeaks = false
             return false
         }
-        if (timestampMs - lastChopTriggeredAtMs < 1200L) {
+        if (lastChopTriggeredAtMs > 0L && timestampMs - lastChopTriggeredAtMs < 1200L) {
             return false
         }
 
