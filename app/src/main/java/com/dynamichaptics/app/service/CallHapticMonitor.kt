@@ -50,18 +50,19 @@ class CallHapticMonitor(
     }
 
     fun stop() {
-        if (!isRegistered || telephonyManager == null) return
+        val tm = telephonyManager ?: return
+        if (!isRegistered) return
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 val cb = telephonyCallback as? TelephonyCallback
                 if (cb != null) {
-                    telephonyManager.unregisterTelephonyCallback(cb)
+                    tm.unregisterTelephonyCallback(cb)
                 }
                 telephonyCallback = null
             } else {
                 @Suppress("DEPRECATION")
                 legacyListener?.let {
-                    telephonyManager.listen(it, PhoneStateListener.LISTEN_NONE)
+                    tm.listen(it, PhoneStateListener.LISTEN_NONE)
                 }
                 legacyListener = null
             }
