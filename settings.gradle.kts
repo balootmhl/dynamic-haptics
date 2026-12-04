@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DynamicHaptics"
+rootProject.name = "DynamicPulse"
 include(":app")

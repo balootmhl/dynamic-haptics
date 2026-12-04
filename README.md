@@ -1,33 +1,27 @@
-# DynamicHaptics (No-Root Android App)
+# DynamicPulse (No-Root PixelOS Companion Suite)
 
-DynamicHaptics is a pure no-root Kotlin + Jetpack Compose (Material 3) Android app tailored for devices with ERM vibration motors (such as the Redmi Note 7 Pro on PixelOS) to deliver crisper, softer, and iPhone-inspired dynamic haptic waveforms.
+**DynamicPulse** (`com.dynamicpulse.app`) is a pure no-root Native Android (Kotlin + Jetpack Compose + Material You) companion suite tailored for devices like the Redmi Note 7 Pro (`violet`) on PixelOS.
 
-## Features
+## Modules
 
-1. **ERM Motor Diagnostics & Crisp Shaper (`HapticEngine`, `WaveformShaper`)**
-   - Inspects `VibratorManager` / `Vibrator` capabilities (`hasAmplitudeControl`, resonant frequency, Q-factor, HAL primitives).
-   - Compensates for harsh/sluggish ERM spin-up & spin-down using global intensity scaling, pulse duration capping, overdrive spin-up kicks, and deceleration tail tapering (with micro-duty fallback if amplitude control is absent).
+1. **ERM Motor Tuner & Waveform Studio**
+   - Diagnostics for `VibratorManager` / `Vibrator`, ERM Crisp Pulse Shaping (Overdrive Kick, Max Pulse Cap, Tail Taper, Duty Fallback), and live custom waveform editor.
 
-2. **Waveform Studio & Motor Tuner**
-   - Live visual waveform preview, per-step duration & amplitude editor, curve presets (*Swell Curve*, *Crisp Trim*), and custom pattern persistence via Jetpack DataStore.
+2. **Alerts, Calls & VIP Contacts**
+   - `NotificationListenerService` + `CallHapticMonitor` with per-app custom patterns, in-memory VIP sender keyword rules, anti-flood cooldowns, and Quick Settings Tiles (`Touch Haptics`, `Audio Beat`, `Dynamic Pill`).
 
-3. **Guided Notifications & Incoming Calls**
-   - `HapticNotificationListener` (`NotificationListenerService`) with per-app custom pattern rules, anti-flood cooldowns, Silent/DND/Screen-Off awareness, and quick links to mute default per-app notification channel vibrations.
-   - `CallHapticMonitor` (`TelephonyCallback` / `PhoneStateListener`) for rhythmic looping call haptics.
+3. **UI Touch & Scroll Engine**
+   - `AccessibilityService` delivering throttled iOS-picker-style scroll ticks, tap clicks, long presses, and app exclusions.
 
-4. **UI Touch & Scroll Haptics**
-   - `HapticAccessibilityService` for throttled iOS-picker-style scroll ticks, tap clicks, long presses, and app-switch feedback with app exclusions.
+4. **Audio & Beat Reactive**
+   - `AudioPlaybackCapture` (`MediaProjection`) and `Microphone` fallback with real-time low-pass bass energy and beat onset detection.
 
-5. **Audio & Beat Reactive Haptics**
-   - `AudioReactiveService` supporting `AudioPlaybackCapture` (`MediaProjection`) and `Microphone` fallback with real-time low-pass bass energy + beat onset detection.
+5. **Smart Gestures & Charge Guardian**
+   - MagSafe-style plug-in haptic & unlock tick, live battery wattage/current/temp telemetry, 80%/85% Charge Limit Alarm, pocket-safe **Moto Chop-Chop Flashlight**, and **Flip-to-Shush DND**.
 
-## Building an APK
+6. **Pixel-Style Dynamic Pill (Waterdrop Notch Hub)**
+   - Floating Compose `WindowManager` overlay anchored around the waterdrop notch for Now Playing `MediaSession` controls, MagSafe charging bursts, notification glances, and auto-hide in fullscreen landscape.
 
-### Option A: GitHub Actions (Automatic)
-Push this directory to a GitHub repository on `main`/`master` (or trigger **Build DynamicHaptics APK** manually via `workflow_dispatch`), then download `DynamicHaptics-debug-apk` or `DynamicHaptics-release-apk` from the **Actions** tab.
+## Building via GitHub Actions
 
-### Option B: Android Studio
-1. Open `/Users/evolxappleichi/MHL/Personal/DynamicHaptics` in Android Studio.
-2. Let Android Studio sync Gradle and download SDK Platform 35.
-3. Connect your Redmi Note 7 Pro with USB Debugging enabled (`adb devices`) and click **Run** or **Build > Build APK(s)**.
-# dynamic-haptics
+Push to `develop` or `main` and download `DynamicPulse-debug-apk` or `DynamicPulse-release-apk` from the **Actions** tab.

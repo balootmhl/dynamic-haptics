@@ -1,4 +1,4 @@
-name: Build DynamicHaptics APK
+name: Build DynamicPulse APK
 
 on:
   push:
@@ -35,11 +35,11 @@ jobs:
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: DynamicHaptics-debug-apk
+          name: DynamicPulse-debug-apk
           path: app/build/outputs/apk/debug/*.apk
 
       - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: DynamicHaptics-release-apk
+          name: DynamicPulse-release-apk
           path: app/build/outputs/apk/release/*.apk

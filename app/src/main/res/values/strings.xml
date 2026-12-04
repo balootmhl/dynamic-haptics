@@ -1,6 +1,9 @@
 <resources>
-    <string name="app_name">DynamicHaptics</string>
-    <string name="notification_listener_label">DynamicHaptics Notification Engine</string>
-    <string name="accessibility_service_label">DynamicHaptics Touch Engine</string>
+    <string name="app_name">DynamicPulse</string>
+    <string name="notification_listener_label">DynamicPulse Notification &amp; Media Engine</string>
+    <string name="accessibility_service_label">DynamicPulse Touch Engine</string>
     <string name="accessibility_service_description">Triggers crisp custom ERM haptic waveforms on taps, long presses, scrolls, and app transitions without root.</string>
+    <string name="tile_touch_haptics">Touch Haptics</string>
+    <string name="tile_audio_reactive">Audio Beat</string>
+    <string name="tile_dynamic_pill">Dynamic Pill</string>
 </resources>
